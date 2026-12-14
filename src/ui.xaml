@@ -1,0 +1,408 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="音渡 · KGG 音频转换" Background="White" FontFamily="Segoe UI, Microsoft YaHei UI"
+    FontSize="14" Foreground="#202B30" WindowStartupLocation="CenterScreen" Width="792" Height="594"
+    MinWidth="674" MinHeight="486" AllowDrop="True" ResizeMode="CanResize" WindowStyle="None"
+    UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <ControlTemplate x:Key="i-audio-lines" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M2 10v3"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M6 6v11"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M10 3v18"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M14 8v7"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M18 5v13"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M22 10v3"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-plus" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M5 12h14"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 5v14"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-folder-plus" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 10v6"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M9 13h6"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-file-music" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M10.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v8.4"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M8 18v-7.7L16 9v7"/><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="4" Height="4" Canvas.Left="12" Canvas.Top="14"/><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="4" Height="4" Canvas.Left="4" Canvas.Top="16"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-trash-2" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M3 6h18"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="10" Y1="11" X2="10" Y2="17"/><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="14" Y1="11" X2="14" Y2="17"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-circle-question-mark" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="20" Height="20" Canvas.Left="2" Canvas.Top="2"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 17h.01"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-x" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M18 6 6 18"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m6 6 12 12"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-square" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Rectangle Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="19.85" Height="19.85" Canvas.Left="2.075" Canvas.Top="2.075" RadiusX="2" RadiusY="2"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-minus" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M5 12h14"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-copy" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Rectangle Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="15.85" Height="15.85" Canvas.Left="7.075" Canvas.Top="7.075" RadiusX="2" RadiusY="2"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-folder-open" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-folder" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-chevron-down" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m6 9 6 6 6-6"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-check" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M20 6 9 17l-5-5"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-arrow-right" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M5 12h14"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m12 5 7 7-7 7"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-arrow-right-left" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m16 3 4 4-4 4"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M20 7H4"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m8 21-4-4 4-4"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M4 17h16"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-list-music" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M21 15V6"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 12H3"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M16 6H3"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 18H3"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-circle-stop" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="20" Height="20" Canvas.Left="2" Canvas.Top="2"/><Rectangle Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="7.85" Height="7.85" Canvas.Left="8.075" Canvas.Top="8.075" RadiusX="1" RadiusY="1"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-circle-check" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="20" Height="20" Canvas.Left="2" Canvas.Top="2"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="m9 12 2 2 4-4"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-hard-drive" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="22" Y1="12" X2="2" Y2="12"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="6" Y1="16" X2="6.01" Y2="16"/><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="10" Y1="16" X2="10.01" Y2="16"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-rotate-ccw" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M3 3v5h5"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-circle-alert" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="20" Height="20" Canvas.Left="2" Canvas.Top="2"/><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="12" Y1="8" X2="12" Y2="12"/><Line Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" X1="12" Y1="16" X2="12.01" Y2="16"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-loader-circle" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M21 12a9 9 0 1 1-6.219-8.56"/></Canvas></Viewbox></ControlTemplate>
+<ControlTemplate x:Key="i-info" TargetType="Control"><Viewbox><Canvas Width="24" Height="24"><Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85" Width="20" Height="20" Canvas.Left="2" Canvas.Top="2"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 16v-4"/><Path Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.85" Data="M12 8h.01"/></Canvas></Viewbox></ControlTemplate>
+    <SolidColorBrush x:Key="Green" Color="#087965"/>
+    <SolidColorBrush x:Key="BorderColor" Color="#DCE2E4"/>
+    <SolidColorBrush x:Key="Secondary" Color="#607078"/>
+    <Style TargetType="Control" x:Key="Icon">
+      <Setter Property="Width" Value="18"/>
+      <Setter Property="Height" Value="18"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsHitTestVisible" Value="False"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="Control" x:Key="LeftIcon" BasedOn="{StaticResource Icon}">
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border BorderBrush="#1B997F" BorderThickness="2" CornerRadius="8" Margin="-3"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#303D44"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="300"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="box" CornerRadius="7" BorderThickness="{TemplateBinding BorderThickness}"
+                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                RenderTransformOrigin="0.5,0.5">
+              <Grid>
+                <Border x:Name="tint" CornerRadius="6" Background="#400C574C" Opacity="0"/>
+                <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="tint" Property="Opacity" Value=".26"/>
+                <Setter TargetName="box" Property="RenderTransform"><Setter.Value><TranslateTransform Y="-.7"/></Setter.Value></Setter>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="tint" Property="Opacity" Value=".6"/>
+                <Setter TargetName="box" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX=".97" ScaleY=".97"/></Setter.Value></Setter>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value=".48"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button" x:Key="Solid" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="#087E69"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style TargetType="Button" x:Key="Tool" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#56656C"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Width" Value="34"/>
+      <Setter Property="Height" Value="34"/>
+    </Style>
+    <Style TargetType="Button" x:Key="CloseButton" BasedOn="{StaticResource Tool}">
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Foreground" Value="White"/>
+          <Setter Property="Background" Value="#CB3938"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="RadioButton" x:Key="Format">
+      <Setter Property="GroupName" Value="Formats"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#46555B"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="bg" CornerRadius="5" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Margin="1,0">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#E5EAEB"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#016854"/>
+                <Setter TargetName="bg" Property="Background" Value="White"/>
+                <Setter TargetName="bg" Property="BorderBrush" Value="#A0D1C4"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Height" Value="33"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="row" CornerRadius="4" Background="White" Padding="{TemplateBinding Padding}">
+              <Grid>
+                <ContentPresenter VerticalAlignment="Center"/>
+                <Control x:Name="mark" Visibility="Hidden" Foreground="#087E69" Width="15" Height="15" HorizontalAlignment="Right"
+                 Style="{StaticResource Icon}" Template="{StaticResource i-check}"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="row" Property="Background" Value="#EFF6F5"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="{StaticResource Green}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="toggle" Focusable="False" ClickMode="Press"
+                   IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="bg" CornerRadius="7" Background="White" BorderBrush="{StaticResource BorderColor}" BorderThickness="1"/>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#97BDB3"/></Trigger>
+                      <Trigger Property="IsChecked" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#1B997F"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" Margin="14,0,28,0" VerticalAlignment="Center"/>
+              <Control x:Name="down" Style="{StaticResource Icon}" Margin="0,0,12,0" HorizontalAlignment="Right" Width="16" Height="16"
+                       Foreground="#687780" Template="{StaticResource i-chevron-down}"/>
+              <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Placement="Bottom"
+                     PopupAnimation="Fade" VerticalOffset="3" Focusable="False">
+                <Border Padding="4" CornerRadius="7" Width="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}"
+                        Background="White" BorderBrush="{StaticResource BorderColor}" BorderThickness="1">
+                  <ItemsPresenter/>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="down" Property="Visibility" Value="Hidden"/><Setter Property="Foreground" Value="#687780"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="item" Background="White" BorderBrush="#EFF1F2" BorderThickness="0,0,0,1"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="item" Property="Background" Value="#F8FAFA"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="item" Property="Background" Value="#F0F7F5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border x:Name="Surface" BorderBrush="#D4DCDE" BorderThickness="1" Background="White">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="64"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="138"/>
+        <RowDefinition Height="78"/>
+      </Grid.RowDefinitions>
+      <Grid x:Name="Header" Background="Transparent" Margin="0,0,10,0">
+        <StackPanel Orientation="Horizontal" Margin="26,0,0,0">
+          <Border Width="32" Height="32" Background="#087E69" CornerRadius="8">
+            <Control Template="{StaticResource i-audio-lines}" Style="{StaticResource Icon}" Width="23" Height="23" Foreground="White"/>
+          </Border>
+          <TextBlock Margin="10,0,15,1" FontFamily="Microsoft YaHei UI" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Text="音渡"/>
+          <Rectangle Width="1" Height="16" Fill="#DBE1E3"/>
+          <TextBlock Margin="15,0,0,0" FontSize="14" Foreground="#57666D" VerticalAlignment="Center" Text="KGG 音频转换"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="Help" Style="{StaticResource Tool}" ToolTip="组件设置与关于">
+            <Control Style="{StaticResource Icon}" Template="{StaticResource i-circle-question-mark}"/>
+          </Button>
+          <Rectangle Margin="9,0,9,0" Width="1" Height="16" Fill="#E1E6E7"/>
+          <Button x:Name="Min" Style="{StaticResource Tool}" ToolTip="最小化">
+            <Control Style="{StaticResource Icon}" Template="{StaticResource i-minus}" Width="16" Height="16"/>
+          </Button>
+          <Button x:Name="Max" Style="{StaticResource Tool}" ToolTip="最大化">
+            <Control x:Name="MaxIcon" Style="{StaticResource Icon}" Template="{StaticResource i-square}" Width="14" Height="14"/>
+          </Button>
+          <Button x:Name="Exit" Style="{StaticResource CloseButton}" ToolTip="关闭">
+            <Control Style="{StaticResource Icon}" Template="{StaticResource i-x}" Width="18" Height="18"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Margin="26,4,26,0" Background="Transparent">
+        <Grid x:Name="Empty">
+          <Rectangle RadiusX="8" RadiusY="8" Stroke="#A6CFC5" StrokeDashArray="5,4" StrokeThickness="1.2" Fill="#F5FAF9"/>
+          <Grid VerticalAlignment="Center" Margin="0,4,0,10">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" MaxHeight="123"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Image x:Name="Sleeve" Stretch="Uniform" MaxHeight="123" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Grid.Row="1" Margin="0,5,0,19" HorizontalAlignment="Center" FontSize="18" FontWeight="SemiBold"
+                       Text="KGG 文件与文件夹" Foreground="#20322F"/>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+              <Button x:Name="Add" Style="{StaticResource Solid}" Padding="19,0" Height="40">
+                <StackPanel Orientation="Horizontal">
+                  <Control Style="{StaticResource LeftIcon}" Template="{StaticResource i-plus}" Foreground="White"/>
+                  <TextBlock VerticalAlignment="Center" Text="添加文件"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="AddDir" Margin="12,0,0,0" Height="40">
+                <StackPanel Orientation="Horizontal">
+                  <Control Style="{StaticResource LeftIcon}" Template="{StaticResource i-folder-plus}"/>
+                  <TextBlock VerticalAlignment="Center" Text="添加文件夹"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Grid>
+        <Grid x:Name="Queue" Visibility="Collapsed">
+          <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderColor}">
+            <Grid>
+              <StackPanel Orientation="Horizontal">
+                <Control Style="{StaticResource LeftIcon}" Template="{StaticResource i-list-music}" Foreground="#087E69"/>
+                <TextBlock Text="转换列表" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="15"/>
+                <TextBlock x:Name="Count" Text="0 首" Foreground="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" x:Name="Tools">
+                <Button x:Name="More" Padding="11,0" Height="31" FontSize="13">
+                  <StackPanel Orientation="Horizontal">
+                    <Control Style="{StaticResource Icon}" Width="16" Height="16" Margin="0,0,5,0" Template="{StaticResource i-plus}"/>
+                    <TextBlock VerticalAlignment="Center" Text="添加文件"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="MoreDir" Style="{StaticResource Tool}" ToolTip="添加文件夹" Margin="6,0,0,0">
+                  <Control Style="{StaticResource Icon}" Template="{StaticResource i-folder-plus}"/>
+                </Button>
+                <Rectangle Width="1" Height="14" Margin="7,0" Fill="#DFE3E5"/>
+                <Button x:Name="Clear" Style="{StaticResource Tool}" ToolTip="清空列表">
+                  <Control Style="{StaticResource Icon}" Template="{StaticResource i-trash-2}"/>
+                </Button>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <ListBox x:Name="Rows" Grid.Row="1" Background="White" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="4,0,0,0" Height="65">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50"/><ColumnDefinition Width="*"/><ColumnDefinition Width="112"/>
+                    <ColumnDefinition Width="34"/><ColumnDefinition Width="34"/>
+                  </Grid.ColumnDefinitions>
+                  <Border Height="36" Width="36" HorizontalAlignment="Left" Background="#E1F3F0" CornerRadius="7">
+                    <Control Style="{StaticResource Icon}" Template="{StaticResource i-file-music}" Foreground="#087965" Width="20" Height="20"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0" ToolTip="{Binding Tip}">
+                    <TextBlock FontWeight="Medium" Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock FontSize="12" Margin="0,4,0,0" Text="{Binding Detail}" Foreground="{Binding InfoInk}" TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="{Binding Tip}">
+                    <Control Style="{StaticResource Icon}" Width="15" Height="15" Margin="0,0,6,0" Visibility="{Binding Mark}"
+                             Template="{Binding Glyph}" Foreground="{Binding Ink}"/>
+                    <TextBlock FontSize="13" VerticalAlignment="Center" Text="{Binding Phase}" Foreground="{Binding Ink}"/>
+                  </StackPanel>
+                  <Button Grid.Column="3" Tag="reveal" Style="{StaticResource Tool}" Visibility="{Binding ShowResult}" ToolTip="在文件夹中显示">
+                    <Control Style="{StaticResource Icon}" Template="{StaticResource i-folder-open}"/>
+                  </Button>
+                  <Button Grid.Column="4" Tag="remove" Style="{StaticResource Tool}" ToolTip="移出列表"
+                          IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                    <Control Style="{StaticResource Icon}" Template="{StaticResource i-x}" Width="16" Height="16"/>
+                  </Button>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+        <Border x:Name="DropHint" CornerRadius="8" Background="#F1E3F7F2" BorderBrush="#158570" BorderThickness="2" Visibility="Collapsed" IsHitTestVisible="False">
+          <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="松开以添加 KGG 文件" FontSize="19" FontWeight="SemiBold" Foreground="#086A56"/>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="2" Margin="26,22,26,22" x:Name="Settings">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/><ColumnDefinition Width="158"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="14"/><RowDefinition Height="40"/></Grid.RowDefinitions>
+        <TextBlock Text="输出格式" VerticalAlignment="Center" FontWeight="Medium"/>
+        <Border Grid.Column="1" CornerRadius="7" Background="#F0F3F4" Padding="3">
+          <UniformGrid Columns="5" Rows="1" x:Name="Formats">
+            <RadioButton Style="{StaticResource Format}" Tag="wav" Content="WAV" IsChecked="True" ToolTip="WAV · PCM"/>
+            <RadioButton Style="{StaticResource Format}" Tag="flac" Content="FLAC" ToolTip="FLAC · 无损压缩"/>
+            <RadioButton Style="{StaticResource Format}" Tag="mp3" Content="MP3" ToolTip="MP3 · MPEG Layer III"/>
+            <RadioButton Style="{StaticResource Format}" Tag="m4a" Content="M4A" ToolTip="M4A · AAC"/>
+            <RadioButton Style="{StaticResource Format}" Tag="raw" Content="原始格式" FontSize="13" ToolTip="保留音频原始编码"/>
+          </UniformGrid>
+        </Border>
+        <ComboBox Grid.Column="2" x:Name="Quality" Margin="12,0,0,0" AutomationProperties.Name="音频质量"/>
+        <TextBlock Grid.Row="2" Text="输出目录" FontWeight="Medium" VerticalAlignment="Center"/>
+        <Border Grid.Row="2" Grid.Column="1" CornerRadius="7" BorderThickness="1" BorderBrush="{StaticResource BorderColor}">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="38"/></Grid.ColumnDefinitions>
+            <Button x:Name="Choose" BorderThickness="0" Background="Transparent" Height="38" Padding="0" ToolTip="选择输出目录">
+              <Button.Template>
+                <ControlTemplate TargetType="Button">
+                  <Border CornerRadius="6" Background="Transparent" Name="bg">
+                    <ContentPresenter/>
+                  </Border>
+                  <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#F5F9F8"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Button.Template>
+              <DockPanel Margin="13,0,0,0">
+                <Control Style="{StaticResource LeftIcon}" Template="{StaticResource i-folder}" Foreground="#77868B"/>
+                <TextBlock x:Name="Destination" Text="与源文件相同" VerticalAlignment="Center" Foreground="#45545A" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
+            </Button>
+            <Button Grid.Column="1" x:Name="Reset" Style="{StaticResource Tool}" ToolTip="恢复到源文件目录" Visibility="Hidden">
+              <Control Style="{StaticResource Icon}" Width="15" Height="15" Template="{StaticResource i-rotate-ccw}"/>
+            </Button>
+          </Grid>
+        </Border>
+        <Button x:Name="Browse" Grid.Row="2" Grid.Column="2" Margin="12,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <Control Style="{StaticResource LeftIcon}" Template="{StaticResource i-folder-open}"/>
+            <TextBlock VerticalAlignment="Center" Text="选择目录"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+      <Border Grid.Row="3" BorderThickness="0,1,0,0" BorderBrush="#E4E9EA" Background="#FBFCFC">
+        <Grid>
+          <ProgressBar x:Name="Progress" Background="#E7EFED" Foreground="#118B72" BorderThickness="0" Height="3" VerticalAlignment="Top" Visibility="Collapsed"/>
+          <Grid Margin="26,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <DockPanel VerticalAlignment="Center" Margin="0,0,8,0">
+              <Control x:Name="FootIcon" Style="{StaticResource LeftIcon}" Template="{StaticResource i-hard-drive}" Foreground="{StaticResource Green}"/>
+              <TextBlock x:Name="Status" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#52636A" FontSize="13"/>
+            </DockPanel>
+            <Button x:Name="Open" Grid.Column="1" Height="42" Margin="0,0,12,0" Visibility="Collapsed">
+              <StackPanel Orientation="Horizontal">
+                <Control Style="{StaticResource LeftIcon}" Template="{StaticResource i-folder-open}"/>
+                <TextBlock VerticalAlignment="Center" Text="打开目录"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="Start" Grid.Column="2" IsEnabled="False" Height="44" Width="154" Style="{StaticResource Solid}">
+              <StackPanel Orientation="Horizontal">
+                <Control x:Name="StartIcon" Style="{StaticResource LeftIcon}" Foreground="White" Template="{StaticResource i-arrow-right-left}"/>
+                <TextBlock x:Name="StartText" Text="开始转换" VerticalAlignment="Center" FontSize="15"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>
